@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Quiz dla użytkownika: {{ username }}</h2>
+    <form method="post" action="{{ url_for('submit') }}">
+        {% for q in questions %}
+            <div class="question-block">
+                <p><strong>Pytanie {{ loop.index }}: {{ q.question }}</strong></p>
+                {% if q.options %}
+                    {% for option in q.options %}
+                        <label>
+                            <input type="radio" name="{{ q.id }}" value="{{ option }}" required>
+                            {{ option }}
+                        </label><br>
+                    {% endfor %}
+                {% else %}
+                    <textarea name="{{ q.id }}" rows="4" cols="50" placeholder="Twoja odpowiedź" required></textarea>
+                {% endif %}
+            </div>
+            <hr>
+        {% endfor %}
+        <button type="submit">Zatwierdź odpowiedzi</button>
+    </form>
+{% endblock %}

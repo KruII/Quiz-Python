@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Wyniki dla użytkownika: {{ username }}</h2>
+    <p>Twój wynik: {{ score }} / {{ questions|length }}</p>
+    <p>Najwyższy dotychczasowy wynik: {{ highest_score }}</p>
+    <hr>
+    <h3>Poprawne odpowiedzi i Twoje odpowiedzi</h3>
+    <ol>
+        {% for q in questions %}
+            <li>
+                <p><strong>{{ q.question }}</strong></p>
+                <p>Twoja odpowiedź: <em>{{ answers[q.id|string] }}</em></p>
+                <p>Poprawna odpowiedź: <strong>{{ correct_answers[q.id|string] }}</strong></p>
+            </li>
+        {% endfor %}
+    </ol>
+    <p><a href="{{ url_for('quiz') }}" class="btn">Spróbuj ponownie</a></p>
+{% endblock %}

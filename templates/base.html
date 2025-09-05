@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Online Quiz o Python & AI</h1>
+            <div class="top-right">
+                {% if global_highest_score is not none %}
+                    Najwyższy wynik: {{ global_highest_score }}
+                {% else %}
+                    Brak wyników
+                {% endif %}
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <div class="container">
+            <p>Autor: Kacper Dobrowolski &mdash; &copy; 2025</p>
+        </div>
+    </footer>
+</body>
+</html>

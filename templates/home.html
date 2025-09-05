@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+    <p>Witamy w aplikacji quizowej online poświęconej programowaniu w Pythonie i sztucznej inteligencji. 
+       Sprawdź swoją wiedzę, rozwiązując pytania wielokrotnego wyboru oraz jedno pytanie otwarte.</p>
+    <p><a href="{{ url_for('quiz') }}" class="btn">Rozpocznij quiz</a></p>
+{% endblock %}
